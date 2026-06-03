@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/FastMarket/auth-service/auth-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/api-gateway/api-gateway/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/eureka-server/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/order-service/order-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/product-service/product-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/cart-service/cart-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/payment-service/payment-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/inventory-service/inventory-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/shipping-service/shipping-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/notification-service/notification-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/review-service/review-service/pom.xml" />
+        <option value="$PROJECT_DIR$/FastMarket/analytics-service/analytics-service/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="openjdk-26" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+</project>
