@@ -25,7 +25,7 @@ public class JwtUtil {
                         new Date(System.currentTimeMillis()
                                 + 86400000)
                 )
-                .signWith(key)
+                .signWith(key, SignatureAlgorithm.HS256)
                 .compact();
     }
 

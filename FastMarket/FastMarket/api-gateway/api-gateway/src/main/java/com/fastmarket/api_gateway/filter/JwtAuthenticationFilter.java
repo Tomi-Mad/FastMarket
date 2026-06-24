@@ -50,6 +50,8 @@ public class JwtAuthenticationFilter implements Filter {
 
             String token =
                     authHeader.replace("Bearer ", "");
+            System.out.println("HEADER = " + authHeader);
+            System.out.println("TOKEN = " + token);
 
             Jwts.parserBuilder()
                     .setSigningKey(

@@ -1,0 +1,120 @@
+services:
+  mysql:
+   image: mysql:8.0
+   container_name: fastmarket-mysql
+
+   command: >
+     --init-file /docker-entrypoint-initdb.d/init.sql
+
+   environment:
+    MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+
+   ports:
+   - "3306:3306"
+
+   volumes:
+   - mysql-data:/var/lib/mysql
+   - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  eureka-server:
+   image: eureka-server
+   container_name: eureka-server
+
+   ports:
+   - "8761:8761"
+
+
+  api-gateway:
+   image: api-gateway
+   container_name: api-gateway
+
+   ports:
+     - "8080:8080"
+
+   depends_on:
+     - eureka-server
+
+  auth-service:
+   image: auth-service
+   container_name: auth-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  product-service:
+   image: product-service
+   container_name: product-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  order-service:
+   image: order-service
+   container_name: order-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  cart-service:
+   image: cart-service
+   container_name: cart-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  inventory-service:
+   image: inventory-service
+   container_name: inventory-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  payment-service:
+   image: payment-service
+   container_name: payment-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  shipping-service:
+   image: shipping-service
+   container_name: shipping-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  notification-service:
+   image: notification-service
+   container_name: notification-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  review-service:
+   image: review-service
+   container_name: review-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+  analytics-service:
+   image: analytics-service
+   container_name: analytics-service
+
+   depends_on:
+     - mysql
+     - eureka-server
+
+volumes:
+ mysql-data:
+
+
