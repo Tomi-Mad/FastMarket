@@ -2,6 +2,7 @@ package com.fastmarket.product_service.service;
 
 import com.fastmarket.product_service.entity.Product;
 import com.fastmarket.product_service.repository.ProductRepository;
+import com.fastmarket.product_service.exception.ProductNotFoundException;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,52 +44,55 @@ public class ProductService {
 
     public Product buscarPorId(Long id) {
 
-        logger.info(
-                "Buscando producto con ID: {}",
-                id
-        );
+        logger.info("Buscando producto con ID: {}", id);
 
         return repository.findById(id)
-                .orElseThrow(
-                        () -> new RuntimeException(
-                                "Producto no encontrado"
-                        )
-                );
+                .orElseThrow(() -> {
+
+                    logger.error("Producto con ID {} no encontrado", id);
+
+                    return new ProductNotFoundException(
+                            "Producto con ID " + id + " no encontrado");
+                });
+
     }
 
     public Product actualizar(Long id, Product productActualizado) {
 
         Product product = repository.findById(id)
-                .orElse(null);
+                .orElseThrow(() -> {
 
-        if (product != null) {
+                    logger.error("Producto con ID {} no encontrado", id);
 
-            product.setNombre(
-                    productActualizado.getNombre()
-            );
+                    return new ProductNotFoundException(
+                            "Producto con ID " + id + " no encontrado");
+                });
 
-            product.setPrecio(
-                    productActualizado.getPrecio()
-            );
+        product.setNombre(productActualizado.getNombre());
+        product.setPrecio(productActualizado.getPrecio());
+        product.setStock(productActualizado.getStock());
 
-            product.setStock(
-                    productActualizado.getStock()
-            );
+        logger.info("Producto actualizado correctamente");
 
-            return repository.save(product);
-        }
+        return repository.save(product);
 
-        return null;
     }
 
     public void eliminar(Long id) {
 
-        logger.info(
-                "Eliminando producto con ID: {}",
-                id
-        );
+        Product product = repository.findById(id)
+                .orElseThrow(() -> {
 
-        repository.deleteById(id);
+                    logger.error("Producto con ID {} no encontrado", id);
+
+                    return new ProductNotFoundException(
+                            "Producto con ID " + id + " no encontrado");
+                });
+
+        repository.delete(product);
+
+        logger.info("Producto eliminado correctamente");
+
     }
 
     public List<Product> buscarPorNombre(

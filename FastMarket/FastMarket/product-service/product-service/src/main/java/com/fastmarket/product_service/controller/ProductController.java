@@ -37,6 +37,7 @@ public class ProductController {
     })
     @PostMapping
     public Product guardar(
+            @Valid
             @RequestBody Product product) {
 
         return service.guardar(product);
@@ -75,6 +76,7 @@ public class ProductController {
     @PutMapping("/{id}")
     public Product actualizar(
             @PathVariable Long id,
+            @Valid
             @RequestBody Product product) {
 
         return service.actualizar(
